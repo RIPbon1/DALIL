@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sand-50: #fbf8f1;
+  --color-sand-100: #f5ecdb;
+  --color-sand-200: #ebdcbd;
+  --color-sand-300: #dcc79c;
+  --color-sand-400: #c9a971;
+  --color-gold-300: #e0c37a;
+  --color-gold-400: #cfa84f;
+  --color-gold-500: #b8913f;
+  --color-gold-600: #967330;
+  --color-forest-50: #eef5f0;
+  --color-forest-100: #d6e7dc;
+  --color-forest-300: #7fb298;
+  --color-forest-500: #2f7f63;
+  --color-forest-600: #236650;
+  --color-forest-700: #1a4f3e;
+  --color-forest-800: #123a2d;
+  --color-forest-900: #0b261d;
+  --color-ink: #1f2420;
+  --font-display: "Fraunces", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pop: pop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --animate-shimmer: shimmer 2.4s linear infinite;
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes pop {
+    0% { opacity: 0; transform: scale(0.6) rotate(-12deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0); }
+  }
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-sand-50);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+html[lang="ar"] body,
+html[lang="ar"] .font-display {
+  font-family: "Cairo", "Noto Naskh Arabic", var(--font-sans);
+  letter-spacing: 0;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* Subtle geometric pattern used on dark sections */
+.pattern-geo {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(224, 195, 122, 0.18) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+.gold-text {
+  background: linear-gradient(90deg, #e0c37a, #b8913f, #e0c37a);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.card-lift {
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s;
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -18px rgba(18, 58, 45, 0.35);
+}
+
+/* Leaflet tweaks */
+.leaflet-container {
+  background: #efe6d2;
+  font-family: var(--font-sans);
+}
+.dalil-pin {
+  background: transparent;
+  border: 0;
+}
+.dalil-pin .pin {
+  width: 34px;
+  height: 34px;
+  border-radius: 50% 50% 50% 4px;
+  transform: rotate(-45deg);
+  display: grid;
+  place-items: center;
+  border: 2px solid #fff;
+  box-shadow: 0 6px 14px rgba(11, 38, 29, 0.35);
+  transition: transform 0.2s;
+}
+.dalil-pin .pin span {
+  transform: rotate(45deg);
+  font-size: 15px;
+  line-height: 1;
+}
+.dalil-pin:hover .pin,
+.dalil-pin.active .pin {
+  transform: rotate(-45deg) scale(1.2);
+}
+.dalil-biz {
+  background: transparent;
+  border: 0;
+}
+.dalil-biz .dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  background: #cfa84f;
+  border: 2px solid #fff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 14px;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
